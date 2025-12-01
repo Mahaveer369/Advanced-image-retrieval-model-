@@ -9,6 +9,51 @@ This project implements an Advanced Image Retrieval Model using a Multi-modal Re
 - **Enhanced Retrieval**: Utilizes advanced retrieval techniques to find precise content.
 - **Text Summarization**: Includes functionality to summarize retrieved text for quick insights.
 
+## System Architecture
+The system employs a sophisticated Multi-modal RAG architecture designed for high-precision retrieval and analysis:
+
+1.  **Data Ingestion**:
+    - **PDF Processing**: Extracts text and images from documents using `PyMuPDF`.
+    - **OCR**: Applies `PyTesseract` to extract text from embedded images, charts, and diagrams.
+
+2.  **Embedding Generation**:
+    - **Text Embeddings**: Uses `all-mpnet-base-v2` (Sentence Transformers) to create semantic vector representations of text chunks.
+    - **Visual Embeddings**: Uses `openai/clip-vit-base-patch32` (CLIP) to project images into a shared semantic space with text.
+
+3.  **Retrieval System (Dual-Path)**:
+    - **Hybrid Search**: Performs simultaneous retrieval using both text-to-text (semantic similarity) and text-to-image (CLIP similarity) matching.
+    - **Query Expansion**: Automatically expands queries with domain-specific terminology to improve recall.
+
+4.  **Re-Ranking & Fusion**:
+    - **Multi-Signal Re-Ranking**: Fuses scores from text similarity, visual similarity, and structural context (e.g., page layout, presence of OCR text).
+    - **Context-Aware Scoring**: Prioritizes results that are contextually relevant to the query type (Visual vs. Textual).
+
+5.  **Generation & Response**:
+    - **Vision Analysis**: Utilizes **Azure's Llama-3.2-90B-Vision-Instruct** model to generate detailed descriptions and answers based on retrieved images.
+    - **Text Summarization**: Uses the Llama-3.2-90B model to synthesize answers from retrieved text passages.
+
+## Tech Stack
+### Core & Processing
+- **Python**: Primary programming language.
+- **PyMuPDF**: High-performance PDF parsing and extraction.
+- **PyTesseract**: Optical Character Recognition (OCR) for image text extraction.
+- **Pillow (PIL)**: Image processing and manipulation.
+
+### Machine Learning & AI
+- **PyTorch**: Deep learning framework.
+- **Transformers (Hugging Face)**: Model loading and inference.
+- **Sentence Transformers**: For generating state-of-the-art text embeddings (`all-mpnet-base-v2`).
+- **CLIP (OpenAI)**: For connecting text and images (`clip-vit-base-patch32`).
+- **FAISS**: Efficient similarity search and clustering of dense vectors.
+
+### Cloud & APIs
+- **Azure Vision API**: Powered by **Llama-3.2-90B-Vision-Instruct** for advanced visual understanding and reasoning.
+
+### Utilities
+- **NumPy**: Numerical computing.
+- **Matplotlib**: Visualization and image display.
+- **Requests**: HTTP requests for API interaction.
+
 ## Workflow
 The core logic is encapsulated in `app.ipynb`. The workflow generally involves:
 1.  **Metadata Loading**: Loading metadata for the image/text dataset.
